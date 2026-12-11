@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block ページタイトル %}KRA競馬システム{% endblock %}</title>
+    <!-- 全画面共通の装飾 -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <!-- 各画面固有の装飾差し込み領域 -->
+    {% block 固有CSS %}{% endblock %}
+</head>
+<body>
+
+<nav class="主ナビゲーション">
+    <a href="#" class="{% if request.resolver_match.app_name == 'home' %}選択中{% endif %}">ホーム</a>
+    <a href="{% url 'race:list' %}" class="{% if request.resolver_match.app_name == 'race' %}選択中{% endif %}">レース一覧</a>
+    <a href="#" class="{% if request.resolver_match.app_name == 'mypage' %}選択中{% endif %}">マイページ</a>
+    <a href="#" class="{% if request.resolver_match.app_name == 'bank' %}選択中{% endif %}">KRA銀行</a>
+</nav>
+
+<main class="全体領域">
+    {% block メイン領域 %}{% endblock %}
+</main>
+
+<!-- 全画面共通スクリプト -->
+<script src="{% static 'js/base.js' %}"></script>
+<!-- 各画面固有のスクリプト差し込み領域 -->
+{% block 固有JS %}{% endblock %}
+</body>
+</html>
